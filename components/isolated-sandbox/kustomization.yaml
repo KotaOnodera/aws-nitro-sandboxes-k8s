@@ -1,0 +1,10 @@
+# Pod を Nitro Sandbox（isolated モード）で動かす
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+patches:
+- target:
+    kind: Pod
+  patch: |-
+    - op: add
+      path: /spec/runtimeClassName
+      value: isolated-sandbox

@@ -1,0 +1,15 @@
+# 比較用の Pod の共通部分。名前は各ディレクトリで付け替える
+apiVersion: v1
+kind: Pod
+metadata:
+  name: template
+spec:
+  serviceAccountName: demo-sa
+  containers:
+  - name: main
+    image: public.ecr.aws/docker/library/python:3.12-slim
+    command: ["python3", "-m", "http.server", "8080"]
+    resources:
+      # Intel や AMD のインスタンスでは、Nitro Sandbox のCPUは物理コア単位になるため、2 の倍数で要求する
+      requests: {cpu: "2", memory: 1Gi}
+      limits: {cpu: "2", memory: 1Gi}

@@ -1,0 +1,13 @@
+# 設定ミスを想定した Pod：通常のコンテナ
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- ../template
+patches:
+- target:
+    kind: Pod
+    name: template
+  patch: |-
+    - op: replace
+      path: /metadata/name
+      value: host-access-baseline

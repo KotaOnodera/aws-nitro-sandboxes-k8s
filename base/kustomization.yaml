@@ -1,0 +1,7 @@
+# 検証用の Namespace と ServiceAccount
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: nitro-demo
+resources:
+- namespace.yaml
+- serviceaccount.yaml
