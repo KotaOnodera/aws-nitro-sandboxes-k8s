@@ -1,0 +1,9 @@
+# 検証①・③・④で使う Namespace、ServiceAccount、比較用の3つの Pod
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: nitro-demo
+resources:
+- ../../base
+- ../../pods/baseline
+- ../../pods/sandbox
+- ../../pods/sandbox-offline

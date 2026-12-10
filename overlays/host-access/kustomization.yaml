@@ -1,0 +1,7 @@
+# 検証②で使う、設定ミスを想定した2つの Pod（comparison を先に適用して Namespace を作っておく）
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: nitro-demo
+resources:
+- ../../host-access/baseline
+- ../../host-access/sandbox

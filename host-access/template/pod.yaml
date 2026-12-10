@@ -1,0 +1,20 @@
+# 設定ミスを想定した Pod の共通部分（検証用。本番では使わない）
+# hostPID: true と、ノードのルートディレクトリを読み取り専用でマウントする hostPath を付けている
+apiVersion: v1
+kind: Pod
+metadata:
+  name: template
+spec:
+  hostPID: true
+  containers:
+  - name: main
+    image: public.ecr.aws/docker/library/python:3.12-slim
+    command: ["sleep", "infinity"]
+    volumeMounts:
+    - {name: host-root, mountPath: /host, readOnly: true}
+    resources:
+      requests: {cpu: "2", memory: 1Gi}
+      limits: {cpu: "2", memory: 1Gi}
+  volumes:
+  - name: host-root
+    hostPath: {path: /, type: Directory}

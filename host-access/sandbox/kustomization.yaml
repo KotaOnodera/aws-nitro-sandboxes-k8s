@@ -1,0 +1,15 @@
+# 設定ミスを想定した Pod：Nitro Sandbox
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- ../template
+components:
+- ../../components/isolated-sandbox
+patches:
+- target:
+    kind: Pod
+    name: template
+  patch: |-
+    - op: replace
+      path: /metadata/name
+      value: host-access-sandbox

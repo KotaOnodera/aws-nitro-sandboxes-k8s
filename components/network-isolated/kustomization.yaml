@@ -1,0 +1,13 @@
+# Nitro Sandbox のVMをネットワークデバイスなしで起動する
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+patches:
+- target:
+    kind: Pod
+  patch: |-
+    apiVersion: v1
+    kind: Pod
+    metadata:
+      name: not-used
+      annotations:
+        sandbox.amazonaws.com/network-isolated: "true"
